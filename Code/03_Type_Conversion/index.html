@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Notes - Type Conversion</title>
+  </head>
+  <body>
+    <h2>JavaScript Notes: Type Conversion</h2>
+    <pre id="output"></pre>
+
+    <script>
+      // ### Implicit Type Conversion / Automatic Type Conversion
+      // JavaScript khud hi ek type ko dusre type me convert kar deta hai (jab zarurat ho).
+      let implicit1 = "5" + 10; // "510" (number -> string)
+      let implicit2 = "5" - 2; // 3 (string -> number)
+      let implicit3 = "5" * "2"; // 10 (string -> number)
+
+      // ### Explicit Type Conversion / Manual Type Conversion
+      // Hum khud functions ka use karke ek type ko dusre me convert karte hain.
+
+      // --- Number Conversion ---
+      let strToNum = Number("123"); // String → Number
+      let boolToNum = Number(true); // Boolean → Number (true=1, false=0)
+      let undefToNum = Number(undefined); // Undefined → Number (NaN)
+
+      // --- String Conversion ---
+      let numToStr = String(456); // Number → String
+      let boolToStr = String(false); // Boolean → String
+      let undefToStr = String(undefined); // Undefined → String
+
+      // --- Boolean Conversion ---
+      let strToBool = Boolean("hello"); // String → Boolean (non-empty = true)
+      let numToBool1 = Boolean(0); // Number → Boolean (0=false)
+      let numToBool2 = Boolean(42); // Number → Boolean (non-zero=true)
+      let undefToBool = Boolean(undefined); // Undefined → Boolean (false)
+
+      // Output banate hain
+      let output = `
+    --- Implicit Type Conversion (Automatic/Coercion) ---
+    "5" + 10   = ${implicit1}
+    "5" - 2    = ${implicit2}
+    "5" * "2"  = ${implicit3}
+
+    --- Explicit Type Conversion (Manual) ---
+
+    >> Number Conversion <<
+    String("123") -> Number = ${strToNum}
+    Boolean(true) -> Number = ${boolToNum}
+    Undefined     -> Number = ${undefToNum}
+
+    >> String Conversion <<
+    Number(456)   -> String = ${numToStr}
+    Boolean(false)-> String = ${boolToStr}
+    Undefined     -> String = ${undefToStr}
+
+    >> Boolean Conversion <<
+    String("hello") -> Boolean = ${strToBool}
+    Number(0)       -> Boolean = ${numToBool1}
+    Number(42)      -> Boolean = ${numToBool2}
+    Undefined       -> Boolean = ${undefToBool}
+    `;
+
+      document.getElementById("output").innerText = output;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Notes - Operators</title>
+  </head>
+  <body>
+    <h2>JavaScript Notes: Operators</h2>
+    <pre id="output"></pre>
+
+    <script>
+      let x = 10,
+        y = 3;
+
+      // ### Arithmetic Operators
+      // + Addition
+      let add = x + y; // 13
+      // - Subtraction
+      let sub = x - y; // 7
+      // * Multiplication
+      let mul = x * y; // 30
+      // ** Exponentiation
+      let exp = x ** y; // 10^3 = 1000
+      // / Division
+      let div = x / y; // 3.333..
+      // % Modulus (remainder)
+      let mod = x % y; // 1
+      // ++ Increment
+      let inc = ++x; // 11
+      // -- Decrement
+      let dec = --y; // 2
+
+      // ### Assignment Operators
+      let a = 5;
+      a += 2; // a = 7
+      a -= 1; // a = 6
+      a *= 3; // a = 18
+      a /= 2; // a = 9
+      a %= 4; // a = 1
+      a **= 2; // a = 1^2 = 1
+
+      // ### Comparison Operators
+      let comp1 = 5 == "5"; // true  (value check)
+      let comp2 = 5 === "5"; // false (value + type check)
+      let comp3 = 5 != "5"; // false
+      let comp4 = 5 !== "5"; // true
+      let comp5 = 5 > 2; // true
+      let comp6 = 5 < 2; // false
+      let comp7 = 5 >= 5; // true
+      let comp8 = 5 <= 2; // false
+
+      // ### Logical Operators
+      let andOp = true && false; // false
+      let orOp = true || false; // true
+      let notOp = !true; // false
+
+      // ### Ternary Operator
+      let age = 18;
+      let canVote = age >= 18 ? "Yes" : "No";
+
+      // ### typeof Operator
+      let type1 = typeof 123; // number
+      let type2 = typeof "Hello"; // string
+      let type3 = typeof true; // boolean
+      let type4 = typeof undefined; // undefined
+      let type5 = typeof {}; // object
+      let type6 = typeof function () {}; // function
+
+      // ### Truth Table for AND, OR, NOT
+      /*
+    AND (&&) -> true if both are true
+      true && true = true
+      true && false = false
+      false && true = false
+      false && false = false
+
+    OR (||) -> true if at least one is true
+      true || true = true
+      true || false = true
+      false || true = true
+      false || false = false
+
+    NOT (!) -> negates the value
+      !true = false
+      !false = true
+    */
+
+      // --- Output Display ---
+      let output = `
+    --- Arithmetic Operators ---
+    x=10, y=3
+    x + y = ${add}
+    x - y = ${sub}
+    x * y = ${mul}
+    x ** y = ${exp}
+    x / y = ${div}
+    x % y = ${mod}
+    ++x = ${inc}
+    --y = ${dec}
+
+    --- Assignment Operators ---
+    a final value = ${a}
+
+    --- Comparison Operators ---
+    5 == "5"  -> ${comp1}
+    5 === "5" -> ${comp2}
+    5 != "5"  -> ${comp3}
+    5 !== "5" -> ${comp4}
+    5 > 2     -> ${comp5}
+    5 < 2     -> ${comp6}
+    5 >= 5    -> ${comp7}
+    5 <= 2    -> ${comp8}
+
+    --- Logical Operators ---
+    true && false = ${andOp}
+    true || false = ${orOp}
+    !true = ${notOp}
+
+    --- Ternary Operator ---
+    Age = 18, Can Vote? -> ${canVote}
+
+    --- typeof Operator ---
+    typeof 123         -> ${type1}
+    typeof "Hello"     -> ${type2}
+    typeof true        -> ${type3}
+    typeof undefined   -> ${type4}
+    typeof {}          -> ${type5}
+    typeof function(){}-> ${type6}
+    `;
+
+      document.getElementById("output").innerText = output;
+    </script>
+  </body>
+</html>

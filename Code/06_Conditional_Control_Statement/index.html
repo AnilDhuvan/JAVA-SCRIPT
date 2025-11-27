@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Notes - Conditional Statements</title>
+  </head>
+  <body>
+    <h2>JavaScript Notes: Conditional Statements</h2>
+    <pre id="output"></pre>
+
+    <script>
+      let age = 20;
+      let marks = 85;
+
+      // ### if
+      // Condition true ho to code run hota hai
+      let msg1 = "";
+      if (age >= 18) {
+        msg1 = "You are adult.";
+      }
+
+      // ### else if
+      // Multiple conditions check karne ke liye
+      let msg2 = "";
+      if (marks >= 90) {
+        msg2 = "Grade A";
+      } else if (marks >= 75) {
+        msg2 = "Grade B";
+      } else {
+        msg2 = "Grade C";
+      }
+
+      // ### Grouping multiple conditions using logical operators
+      let msg3 = "";
+      let hasID = true;
+      if (age >= 18 && hasID) {
+        msg3 = "You can vote.";
+      }
+
+      // ### Nested If else
+      let msg4 = "";
+      let isStudent = true;
+      if (isStudent) {
+        if (marks > 80) {
+          msg4 = "Scholarship Granted!";
+        } else {
+          msg4 = "No Scholarship.";
+        }
+      } else {
+        msg4 = "Not a student.";
+      }
+
+      // ### Switch Case
+      let msg5 = "";
+      let day = 3;
+      switch (day) {
+        case 1:
+          msg5 = "Monday";
+          break;
+        case 2:
+          msg5 = "Tuesday";
+          break;
+        case 3:
+          msg5 = "Wednesday";
+          break;
+        case 4:
+          msg5 = "Thursday";
+          break;
+        case 5:
+          msg5 = "Friday";
+          break;
+        case 6:
+          msg5 = "Saturday";
+          break;
+        case 7:
+          msg5 = "Sunday";
+          break;
+        default:
+          msg5 = "Invalid day!";
+      }
+
+      // --- Output Display ---
+      let output = `
+    --- if ---
+    Age = ${age} -> ${msg1}
+
+    --- else if ---
+    Marks = ${marks} -> ${msg2}
+
+    --- Grouping multiple conditions (&&, ||) ---
+    Age >= 18 && hasID=true -> ${msg3}
+
+    --- Nested if else ---
+    Student=${isStudent}, Marks=${marks} -> ${msg4}
+
+    --- Switch Case ---
+    Day = 3 -> ${msg5}
+    `;
+
+      document.getElementById("output").innerText = output;
+    </script>
+  </body>
+</html>

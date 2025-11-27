@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Notes - Popup Boxes</title>
+  </head>
+  <body>
+    <h2>JavaScript Notes: Popup Boxes</h2>
+    <button onclick="showAlert()">Alert Box</button>
+    <button onclick="showConfirm()">Confirm Box</button>
+    <button onclick="showPrompt()">Prompt Box</button>
+
+    <p id="result"></p>
+
+    <script>
+      // ### JavaScript Popup Boxes
+      // 1. alert()
+      //  - Sirf ek message dikhata hai user ko
+      function showAlert() {
+        alert("This is an Alert Box!");
+      }
+
+      // 2. confirm()
+      //  - User se YES/NO (OK/Cancel) input leta hai
+      //  - true (OK), false (Cancel) return karta hai
+      function showConfirm() {
+        let result = confirm("Do you want to continue?");
+        if (result) {
+          document.getElementById("result").innerHTML = "You pressed OK!";
+        } else {
+          document.getElementById("result").innerHTML = "You pressed Cancel!";
+        }
+      }
+
+      // 3. prompt()
+      //  - User se text input leta hai
+      //  - String value return karta hai (Cancel press karne par null return hota hai)
+      function showPrompt() {
+        let name = prompt("Please enter your name:");
+        if (name !== null && name !== "") {
+          document.getElementById("result").innerHTML = "Hello, " + name + "!";
+        } else {
+          document.getElementById("result").innerHTML =
+            "User didn't enter a name.";
+        }
+      }
+    </script>
+  </body>
+</html>
